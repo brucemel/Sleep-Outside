@@ -1,5 +1,5 @@
 import { getParam, loadHeaderFooter } from "./utils.mjs";
-import ProductData from "./ProductData.mjs";
+import ExternalServices from "./ExternalServices.mjs";
 import ProductDetails from "./ProductDetails.mjs";
 
 // Load the header and footer
@@ -9,9 +9,9 @@ loadHeaderFooter();
 // Example: if URL is "index.html?product=880RR", productId will be "880RR"
 const productId = getParam("product");
 
-// Create an instance of ProductData to fetch product information
+// Create an instance of ExternalServices to fetch product information
 // The API handles product lookup by ID directly
-const dataSource = new ProductData();
+const dataSource = new ExternalServices();
 
 // Create an instance of ProductDetails with the productId and dataSource
 const product = new ProductDetails(productId, dataSource);

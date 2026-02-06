@@ -55,6 +55,29 @@ export async function loadTemplate(path) {
   return template;
 }
 
+// Display an alert message at the top of main
+export function alertMessage(message, scroll = true) {
+  const alert = document.createElement("div");
+  alert.classList.add("alert");
+  alert.innerHTML = `<p>${message}</p><span>X</span>`;
+  alert.addEventListener("click", function (e) {
+    if (e.target.tagName === "SPAN") {
+      this.remove();
+    }
+  });
+  const main = document.querySelector("main");
+  main.prepend(alert);
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}
+
+// Remove all existing alert messages
+export function removeAllAlerts() {
+  const alerts = document.querySelectorAll(".alert");
+  alerts.forEach((alert) => alert.remove());
+}
+
 // Load the header and footer templates and render them
 export async function loadHeaderFooter() {
   const headerTemplate = await loadTemplate("/partials/header.html");
