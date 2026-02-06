@@ -1,4 +1,4 @@
-import ProductData from "./ProductData.mjs";
+import ExternalServices from "./ExternalServices.mjs";
 import ProductList from "./ProductList.mjs";
 import { loadHeaderFooter, getParam } from "./utils.mjs";
 
@@ -8,8 +8,8 @@ loadHeaderFooter();
 // Get the category from the URL parameter
 const category = getParam("category");
 
-// Create an instance of ProductData
-const dataSource = new ProductData();
+// Create an instance of ExternalServices
+const dataSource = new ExternalServices();
 
 // Get the HTML element where the product list will be rendered
 const listElement = document.querySelector(".product-list");
